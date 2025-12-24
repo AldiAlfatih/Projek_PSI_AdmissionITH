@@ -1,0 +1,28 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission;
+
+class RoleSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        // Reset cached roles and permissions
+        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
+
+        // Create Roles
+        $adminRole = Role::firstOrCreate(['name' => 'admin']);
+        $operatorRole = Role::firstOrCreate(['name' => 'operator']);
+        $userRole = Role::firstOrCreate(['name' => 'user']); // Default role for participants
+
+        // Define Permissions (Optional - Placeholder for future use)
+        // $permission = Permission::create(['name' => 'edit articles']);
+        // $adminRole->givePermissionTo($permission);
+    }
+}
